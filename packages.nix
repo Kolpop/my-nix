@@ -100,7 +100,6 @@ in {
     gnome-pomodoro
     libreoffice-qt
     inputs.yandex-browser.packages.x86_64-linux.yandex-browser-stable 
-    (pkgs.callPackage /home/onikmani/nixos-max/max.nix {})
 
     # Разработка
     gnumake
