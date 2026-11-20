@@ -97,7 +97,10 @@ in {
     flameshot
     figma-linux
     discord-ptb
-    gnome-pomodoro 
+    gnome-pomodoro
+    libreoffice-qt
+    inputs.yandex-browser.packages.x86_64-linux.yandex-browser-stable 
+    (pkgs.callPackage /home/onikmani/nixos-max/max.nix {})
 
     # Разработка
     gnumake
@@ -117,7 +120,34 @@ in {
     maven
     gradle
     vscode-doki
+    stockfish
+    libgdiplus
   ];
+
+  programs.nix-ld = {
+    enable = true;
+
+    libraries = with pkgs; [
+      nspr
+      nss
+      glib
+      gtk3
+      zlib
+      stdenv.cc.cc
+      libGL
+      libx11
+      libxcb
+      libXcomposite
+      libXdamage
+      libXext
+      libXfixes
+      libXrandr
+      libxkbcommon
+      alsa-lib
+      cups
+      dbus
+    ];
+  };
 
   fonts = {
     enableDefaultPackages = true;

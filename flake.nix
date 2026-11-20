@@ -13,6 +13,8 @@
     nixvim.url = "github:nix-community/nixvim";
     prismalauncher.url = "github:Diegiwg/PrismLauncher-Cracked";
 
+    yandex-browser.url = "github:miuirussia/yandex-browser.nix";
+
   };
   outputs =
     {

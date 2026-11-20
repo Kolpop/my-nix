@@ -11,6 +11,11 @@
     ./packages.nix
   ];
 
+  services.udev.extraRules = ''
+    SUBSYSTEM=="usb", ATTRS{idVendor}=="04e8", ATTRS{idProduct}=="6601", MODE="0666"
+    SUBSYSTEM=="usb", ATTRS{idVendor}=="04e8", ATTRS{idProduct}=="685d", MODE="0666"
+  '';
+
   networking.hostName = "AZERTY"; # Define your hostname.
 
   services.gvfs.enable = true;

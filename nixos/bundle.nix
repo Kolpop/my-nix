@@ -7,9 +7,9 @@
     ./hyprland.nix
     ./thunar.nix
     ./polkit.nix
-    ./happ.nix
     ./steam.nix
     ./virtualbox.nix
+    ./happ.nix
   ];
 
 }
