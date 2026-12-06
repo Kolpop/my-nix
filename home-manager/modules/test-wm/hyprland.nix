@@ -111,11 +111,19 @@ in {
               vibrancy = 0.1696;
             };
           };
+
           input = {
             kb_layout = "us, ru";
             kb_options = "grp:alt_shift_toggle";
             follow_mouse = 1;
           };
+
+	  misc = {
+	    disable_splash_rendering = true;
+            disable_hyprland_logo = true;
+            force_default_wallpaper = 0;
+          };
+
         }
       ];
 

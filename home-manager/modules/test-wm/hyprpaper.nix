@@ -13,6 +13,7 @@
           path = "${./assets/wallpaper.jpg}";
         }
       ];
+      splash = false;
     };
   };
 }

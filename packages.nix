@@ -99,7 +99,8 @@ in {
     discord-ptb
     gnome-pomodoro
     libreoffice-qt
-    inputs.yandex-browser.packages.x86_64-linux.yandex-browser-stable 
+    inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
+    lazydocker
 
     # Разработка
     gnumake
@@ -121,33 +122,80 @@ in {
     vscode-doki
     stockfish
     libgdiplus
+    bubblewrap
+    socat
+    ripgrep
+    bash
   ];
 
-  programs.nix-ld = {
+  virtualisation.docker = {
     enable = true;
-
-    libraries = with pkgs; [
-      nspr
-      nss
-      glib
-      gtk3
-      zlib
-      stdenv.cc.cc
-      libGL
-      libx11
-      libxcb
-      libXcomposite
-      libXdamage
-      libXext
-      libXfixes
-      libXrandr
-      libxkbcommon
-      alsa-lib
-      cups
-      dbus
-    ];
   };
 
+  programs.nix-ld = {
+  enable = true;
+
+  libraries = with pkgs; [
+    # Mozilla / NSS
+    nspr
+    nss
+
+    # GTK
+    gtk3
+    glib
+    atk
+    at-spi2-atk
+    at-spi2-core
+    cairo
+    pango
+    gdk-pixbuf
+    harfbuzz
+    freetype
+    fontconfig
+
+    # X11
+    libX11
+    libxcb
+    libXcomposite
+    libXdamage
+    libXext
+    libXfixes
+    libXrandr
+    libXrender
+    libXtst
+    libXi
+    libXcursor
+    libXinerama
+    libXau
+    libXdmcp
+
+    # Graphics
+    libGL
+    mesa
+    libgbm
+    libdrm
+    libxkbcommon
+
+    # Audio
+    alsa-lib
+    pipewire
+
+    # System
+    stdenv.cc.cc
+    zlib
+    expat
+    dbus
+    systemd
+    cups
+
+    # Other dependencies
+    curl
+    openssl
+    libuuid
+    libnotify
+  ];
+};
+      
   fonts = {
     enableDefaultPackages = true;
 

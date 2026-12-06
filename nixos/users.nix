@@ -13,6 +13,7 @@
       "video"
       "render"
       "vboxusers"
+      "docker"
     ]; # Enable ‘sudo’ for the user.
 
     shell = pkgs.fish;

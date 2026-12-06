@@ -45,7 +45,7 @@
 
     settings = {
       mainMod = {_var = "SUPER";};
-      browser = {_var = "firefox";};
+      browser = {_var = "zen-beta";};
       terminal = {_var = "kitty";};
       launcher = {_var = "rofi -show drun || pkill rofi";};
       provodnic = {_var = "thunar";};
