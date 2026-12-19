@@ -1,5 +1,4 @@
 {
-  config,
   pkgs,
   ...
 }: let
@@ -146,14 +145,7 @@ in {
       background = [
         {
           monitor = "";
-          # Симлинк обновляется меню обоев, поэтому локскрин всегда в тон
-          path = "${config.xdg.cacheHome}/wallpaper/current";
-          # Картинку не блюрим — она и есть главный элемент, только чуть приглушаем
-          blur_passes = 0;
-          noise = 0.0;
-          contrast = 1.0;
-          brightness = 0.85;
-          vibrancy = 0.0;
+          path = "/home/boris/nix/home-manager/modules/test-wm/assets/wallpapers/Sleeping Cat in Minimalist Nightscape.png";
         }
       ];
 

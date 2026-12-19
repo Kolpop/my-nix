@@ -99,6 +99,7 @@ in
           tooltip-format-disconnected = "Disconnected";
           interval = 5;
           nospacing = 1;
+          on-click-right = "kitty -e nmtui";
         };
 
         "wireplumber" = {

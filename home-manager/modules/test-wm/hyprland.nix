@@ -1,5 +1,4 @@
 {
-  pkgs,
   lib,
   ...
 }: let
@@ -94,7 +93,7 @@ in {
             rounding = 6;
             rounding_power = 2;
 
-            active_opacity = 1.0;
+            active_opacity = 0.95;
             inactive_opacity = 0.95;
 
             shadow = {
@@ -106,9 +105,13 @@ in {
 
             blur = {
               enabled = true;
-              size = 3;
-              passes = 1;
-              vibrancy = 0.1696;
+              size = 6;
+              passes = 2;
+              ignore_opacity = true;
+              new_optimizations = true;
+              noise = 0.0117;
+              contrast = 0.8916;
+              brightness = 0.8172; 
             };
           };
 
@@ -152,7 +155,7 @@ in {
         {
           _args = [
             "SUPER + W"
-            (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"wallpaper-menu\")")
+            (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"wallpaper-menu || pkill wallpaper-menu\")")
           ];
         }
 
