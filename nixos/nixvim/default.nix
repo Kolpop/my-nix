@@ -22,11 +22,14 @@
       clipboard = "unnamedplus";
 
       expandtab = true;
-      shiftwidth = 2;
-      tabstop = 2;
-      softtabstop = 2;
+      shiftwidth = 4;
+      tabstop = 4;
+      softtabstop = 4;
       smartindent = true;
       wrap = false;
+
+      foldenable = false;
+      foldcolumn = "0";
 
       scrolloff = 8;
       sidescrolloff = 8;
@@ -73,11 +76,42 @@
         enable = true;
         highlight.enable = true;
         indent.enable = true;
-        folding.enable = true;
+        folding.enable = false;
       };
 
-      telescope.enable = true;
-      neo-tree.enable = true;
+      telescope = {
+        enable = true;
+        settings.defaults = {
+          hidden = true;
+          file_ignore_patterns = [ "^%.git/" ];
+        };
+      };
+      toggleterm.enable = true;
+      emmet.enable = true;
+
+      smear-cursor = {
+        enable = true;
+        settings = {
+          stiffness = 0.8;
+          trailing_stiffness = 0.5;
+          distance_stop_animating = 0.5;
+          hide_target_hack = false;
+        };
+      };
+
+      neo-tree = {
+        enable = true;
+        settings = {
+          filesystem = {
+            filtered_items = {
+              visible = true;
+              hide_dotfiles = false;
+              hide_gitignored = false;
+            };
+          };
+        };
+      };
+
       lualine.enable = true;
       bufferline.enable = true;
       gitsigns.enable = true;
@@ -133,6 +167,7 @@
         };
 
         ts_ls.enable = true;
+        emmet_language_server.enable = true;
         jdtls.enable = true;
         pyright.enable = true;
         html.enable = true;
@@ -254,6 +289,50 @@
       }
 
       {
+        key = "<C-h>";
+        action = "<cmd>wincmd h<cr>";
+        mode = [ "n" "t" ];
+        options.desc = "Окно влево";
+      }
+      {
+        key = "<C-j>";
+        action = "<cmd>wincmd j<cr>";
+        mode = [ "n" "t" ];
+        options.desc = "Окно вниз";
+      }
+      {
+        key = "<C-k>";
+        action = "<cmd>wincmd k<cr>";
+        mode = [ "n" "t" ];
+        options.desc = "Окно вверх";
+      }
+      {
+        key = "<C-l>";
+        action = "<cmd>wincmd l<cr>";
+        mode = [ "n" "t" ];
+        options.desc = "Окно вправо";
+      }
+
+      {
+        key = "<C-\\>";
+        action = "<cmd>ToggleTerm<cr>";
+        mode = [ "n" "t" ];
+        options.desc = "Терминал";
+      }
+      {
+        key = "<leader>tt";
+        action = "<cmd>ToggleTerm<cr>";
+        mode = [ "n" "t" ];
+        options.desc = "Терминал";
+      }
+      {
+        key = "<leader>tf";
+        action = "<cmd>ToggleTerm direction=float<cr>";
+        mode = [ "n" "t" ];
+        options.desc = "Плавающий терминал";
+      }
+
+      {
         key = "<C-s>";
         action = "<cmd>w<cr>";
         mode = [ "n" "i" "v" ];
@@ -279,6 +358,7 @@
     extraPackages = with pkgs; [
       ripgrep
       fd
+      wl-clipboard
     ];
   };
 }

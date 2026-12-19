@@ -146,7 +146,8 @@ in {
       background = [
         {
           monitor = "";
-          path = "${./assets/wallpaper.jpg}";
+          # Симлинк обновляется меню обоев, поэтому локскрин всегда в тон
+          path = "${config.xdg.cacheHome}/wallpaper/current";
           # Картинку не блюрим — она и есть главный элемент, только чуть приглушаем
           blur_passes = 0;
           noise = 0.0;

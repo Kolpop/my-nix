@@ -58,7 +58,7 @@ in {
       on = {
         _args = [
           "hyprland.start"
-          (lib.generators.mkLuaInline "function()\n  hl.exec_cmd(\"waybar\")\n hl.exec_cmd(\"clipse -listen\")\nend")
+          (lib.generators.mkLuaInline "function()\n  hl.exec_cmd(\"waybar\")\n  hl.exec_cmd(\"clipse -listen\")\n  hl.exec_cmd(\"wallpaper-init\")\nend")
         ];
       };
 
@@ -146,6 +146,13 @@ in {
           _args = [
             "SUPER + R"
             (lib.generators.mkLuaInline "hl.dsp.exec_cmd(launcher)")
+          ];
+        }
+
+        {
+          _args = [
+            "SUPER + W"
+            (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"wallpaper-menu\")")
           ];
         }
 

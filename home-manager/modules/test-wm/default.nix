@@ -9,7 +9,7 @@
     ./rofi.nix
     ./dunst.nix
     ./hyprlock.nix
-    ./hyprpaper.nix
+    ./wallpaper.nix
     ./wlogout.nix
   ];
 
