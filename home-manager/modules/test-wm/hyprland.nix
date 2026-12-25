@@ -57,7 +57,7 @@ in {
       on = {
         _args = [
           "hyprland.start"
-          (lib.generators.mkLuaInline "function()\n  hl.exec_cmd(\"waybar\")\n  hl.exec_cmd(\"clipse -listen\")\n  hl.exec_cmd(\"wallpaper-init\")\nend")
+          (lib.generators.mkLuaInline "function()\n  hl.exec_cmd(\"waybar\")\n  hl.exec_cmd(\"clipse -listen\")\n hl.exec_cmd(\"hyprsnow\")\n hl.exec_cmd(\"wallpaper-init\")\nend")
         ];
       };
 
@@ -76,7 +76,7 @@ in {
             gaps_in = 5;
             gaps_out = 20;
 
-            border_size = 2;
+            border_size = 0;
 
             col = {
               active_border = "rgba(${palette.accent}ff)";
@@ -93,8 +93,8 @@ in {
             rounding = 6;
             rounding_power = 2;
 
-            active_opacity = 0.95;
-            inactive_opacity = 0.95;
+            active_opacity = 0.90;
+            inactive_opacity = 0.90;
 
             shadow = {
               enabled = true;
